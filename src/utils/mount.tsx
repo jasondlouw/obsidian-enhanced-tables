@@ -163,60 +163,18 @@ function extractYamlCodeFromTheCodeBlock(
   }
 }
 
+// Legacy YAML blocks only apply to the adjacent Markdown section.
+// Scanning past other sections can attach settings to an unrelated table.
 function lookDownForTheTable(element: HTMLElement): HTMLTableElement | null {
-  function recurseFindTable(element: Element): Element | null {
-    if (element.tagName?.toUpperCase() === 'TABLE') {
-      return element;
-    }
-
-    for (const child of Array.from(element.children)) {
-      const foundTable = recurseFindTable(child);
-      if (foundTable) {
-        return foundTable;
-      }
-    }
-
-    return null;
-  }
-
-  let nextSibling = element.nextSibling;
-  while (nextSibling) {
-    const foundTable = recurseFindTable(nextSibling as Element);
-    if (foundTable) {
-      return foundTable as HTMLTableElement;
-    }
-    nextSibling = nextSibling.nextSibling;
-  }
-
-  return null;
+  const next = element.nextElementSibling;
+  if (!next) return null;
+  return next instanceof HTMLTableElement ? next : next.querySelector('table');
 }
 
 function lookUpForTheYamlCode(element: HTMLElement): HTMLElement | null {
-  function recurseFindYamlCode(element: Element): Element | null {
-    if (element.tagName?.toUpperCase() === 'CODE') {
-      return element;
-    }
-
-    for (const child of Array.from(element.children)) {
-      const foundTable = recurseFindYamlCode(child);
-      if (foundTable) {
-        return foundTable;
-      }
-    }
-
-    return null;
-  }
-
-  let previousSibling = element.previousSibling;
-  while (previousSibling) {
-    const foundYamlCode = recurseFindYamlCode(previousSibling as Element);
-    if (foundYamlCode) {
-      return foundYamlCode as HTMLTableElement;
-    }
-    previousSibling = previousSibling.nextSibling;
-  }
-
-  return null;
+  return (
+    element.previousElementSibling?.querySelector('code.language-yaml') ?? null
+  );
 }
 
 function extractRawTableData(element: HTMLTableElement): RawTableData {

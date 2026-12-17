@@ -130,3 +130,17 @@ If your plugin does not need CSS, delete this file.
   }
 
 }
+
+.et-native-controls {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5em;
+  padding-block: .4em;
+  font-size: var(--font-ui-small);
+  color: var(--text-muted);
+}
+.et-native-controls input { flex: 1 1 10em; min-width: 0; }
+.et-native-controls select { max-width: 100%; }
+.et-native-result { overflow-x: auto; }
+.et-native-replaced { display: none !important; }

@@ -1,3 +1,4 @@
+import { NativeControls } from './src/native';
 import { Plugin } from 'obsidian';
 import {
   getMountContext,
@@ -14,6 +15,12 @@ export default class EnhancedTablesPlugin extends Plugin {
   public tableManager = new TableManager();
 
   async onload() {
+    this.registerMarkdownCodeBlockProcessor(
+      'enhanced-tables',
+      (source, el, ctx) => {
+        ctx.addChild(new NativeControls(el, source));
+      },
+    );
     this.registerMarkdownPostProcessor(async (el, ctx) => {
       const possibleMountContext = await getMountContext(el, ctx);
 

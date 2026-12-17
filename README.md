@@ -1,3 +1,32 @@
+# Enhanced Tables for Live Preview and Reading View
+
+This fork adds a native `enhanced-tables` block. Put it immediately above a Markdown table, separated by a blank line.
+
+````markdown
+```enhanced-tables
+columns:
+  Name: {searchable: true}
+  Count: {searchable: false}
+```
+
+| Name | Count |
+| --- | ---: |
+| Birch | 12 |
+| Alder | 3 |
+````
+
+Search matches text in all columns unless explicitly excluded. Select a column and direction to sort naturally. **Reset** returns to the original order and restores the editable Markdown table. Filtered and sorted results are temporary, read-only views. In Live Preview, move the caret outside the configuration block to show controls.
+
+To migrate a search and sort table, change its opening fence from `yaml enhanced-tables` to `enhanced-tables`. The new renderer uses the column search flags and ignores legacy formatting, scripting, editing, and pagination options. Keep the original fence for the legacy Reading View renderer described below. Only use legacy expressions from trusted notes because the original renderer evaluates JavaScript.
+
+Build with `npm ci --legacy-peer-deps` and `npm run build`. Copy main.js, manifest.json and styles.css into the vault's .obsidian/plugins/enhanced-tables directory and reload the plugin. This fork retains the upstream plugin ID. Installing an upstream update can overwrite it.
+
+## Verification
+
+In each view, search for Birch and confirm one match. Clear the search and sort Count ascending. Alder should appear first. Reset and verify that Birch is first again and the Markdown is unchanged. An intervening paragraph should prevent the controls from attaching to a later table.
+
+## Upstream documentation
+
 # Enhanced tables
 
 A plugin for [Obsidian](https://obsidian.md/) to add advanced controls (like sorting, filtering and pagination) to standard markup tables.
